@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+	<style>
+		body {
+        font-family: 'Poppins', sans-serif;
+      }
+		.care-hero-section {
+			padding: 100px 0;
+			background: linear-gradient(135deg, #e6f7f2, #ffffff);
+		}
+
+		.hero-title {
+			font-size: 2.8rem;
+			font-weight: 700;
+			color: #111827;
+		}
+
+		.hero-subtitle {
+			font-size: 1.1rem;
+			color: #555;
+		}
+
+		.search-box input {
+			border: none;
+			border-radius: 50px;
+			padding-left: 20px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+			transition: all 0.3s ease;
+		}
+
+		.search-box input:focus {
+			box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.3);
+		}
+
+		.category-links .btn {
+			border-radius: 50px;
+			padding: 6px 16px;
+		}
+
+		.hero-image {
+			max-height: 420px;
+			object-fit: cover;
+		}
+
+	.care-category-section {
+		border-top: 1px solid #f0f0f0;
+	}	
+
+	.category-wrapper {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		justify-content: center;
+	}
+
+	.category-btn {
+		border-radius: 50px;
+		padding: 8px 20px;
+		transition: 0.3s ease;
+		min-width: 120px;
+	}
+
+	.category-btn:hover {
+		transform: translateY(-2px);
+	}
+
+	.category-btn.active {
+		background-color: #198754;
+		color: white;
+		border: none;
+	}
+
+	@media (max-width: 576px) {
+  .category-wrapper {
+    justify-content: center;
+  }
+
+  .category-btn {
+    flex: 1 1 45%;
+  }
+}
+
+.tip-card {
+	transition: 0.3s ease;
+}	
+
+  .featured-card {
+  	background: #fff;
+  	border-radius: 16px;
+  	overflow: hidden;
+  	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  	transition: all 0.3s ease;
+  	cursor: pointer;
+  }
+
+  .featured-card:hover {
+  	transform: translateY(-6px);
+  	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  .featured-img {
+  	height: 320px;
+  	object-fit: cover;
+  }
+
+  .featured-img-small {
+  	height: 160px;
+  	object-fit: cover;
+  }
+
+  .category-badge {
+  	position: absolute;
+  	top: 15px;
+  	left: 15px;
+  	font-size: 0.75rem;
+  	padding: 6px 12px;
+  	border-radius: 50px;
+  }
+
+  .read-more {
+  	text-decoration: none;
+  	font-weight: 600;
+  	color: #198754;
+  }
+
+  .read-more:hover {
+  	text-decoration: underline;
+  }
+
+  .featured-card:focus {
+  	outline: 2px solid #198754;
+  }
+
+  .featured-card .p-3, .featured-card .p-4 {
+  	min-height: 140px;
+  }
+
+  .article-card {
+  	background: #fff;
+  	border-radius: 16px;
+  	overflow: hidden;
+  	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  	transition: all 0.3s ease;
+  }
+
+  .article-card:hover {
+  	transform: translateY(-6px);
+  	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .article-img {
+  	height: 220px;
+  	object-fit: cover;
+  }
+
+  .bookmark-icon {
+  	position: absolute;
+  	top: 15px;
+  	right: 15px;
+  	font-size: 20px;
+  	cursor: pointer;
+  	background: white;
+  	padding: 6px 10px;
+  	border-radius: 50%;
+  	transition: 0.3s ease;
+  }
+
+  .bookmark-icon.active {
+  	color: #198754;
+  }
+
+  .latest-section {
+  	background: #f9fbfa;
+  }
+
+  .bookmark-icon:hover {
+  	transform: scale(1.1);
+  }
+
+  .trending-section {
+  	background: #f8fafc;
+  }
+
+  .trending-item {
+  	cursor: pointer;
+  	padding: 12px;
+  	border-radius: 12px;
+  	transition: all 0.3s ease;
+  }
+
+  .trending-item:hover {
+  	background: #ffffff;
+  	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .rank-number {
+  	font-size: 1.8rem;
+  	font-weight: 700;
+  	color: #20c997;
+  	width: 40px;
+  	text-align: center;
+  	background: #e9f7f3;
+  	border-radius: 10px;
+  }
+
+  .trend-img {
+  	width: 70px;
+  	height: 70px;
+  	object-fit: cover;
+  }
+
+  .health-banner .alert{
+  	border: none;
+  	transition: 0.3s ease;
+  }
+
+  .health-banner .alert:hover {
+  	transform: translateY(-3px);
+  }
+
+  .icon-circle {
+  	width: 60px;
+  	height: 60px;
+  	display: flex;
+  	align-items: center;
+  	justify-content: center;
+  	font-size: 24px;
+  	border-radius: 50%;
+  }
+
+  .safety-card {
+  	transition: 0.3s ease;
+  }
+
+  .safety-card:hover {
+  	transform: translateY(-5px);
+  }
+
+  .search-filter-wrapper {
+  	background: #f8f9fa;
+  }
+
+  .search-filter-wrapper .form-control:focus, .search-filter-wrapper .form-select:focus {
+  	box-shadow: none;
+  	border-color: #198754;
+  }
+
+  .tip-card {
+  	transition: all 0.3s ease;
+  }
+
+  .newsletter-section {
+  	background: linear-gradient(135deg, #f3fdf7, #e9f8ef);
+  	border-top: 1px solid #e6f2ea;
+  	border-bottom: 1px solid #e6f2ea;
+  }
+
+  .newsletter-title {
+  	font-weight: 700;
+  	font-size: 2rem;
+  	color: #1f3c2e;
+  }
+
+  .newsletter-subtitle {
+  	color: #5f7c6f;
+  	font-size: 1.1rem;
+  }
+
+  .newsletter-form .form-control {
+  	border-radius: 12px;
+  	padding: 14px;
+  }
+
+  .newsletter-form .btn {
+  	border-radius: 12px;
+  	font-weight: 600;
+  }
+
+  .trust-note {
+  	font-size: 0.9em;
+  	color: #6c757d;
+  }
+
+  #newsletterMessage {
+  	font-weight: 500;
+  }
+
+  .soft-cta-section {
+  background: #f8fdf9;
+}
+
+.cta-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.cta-card:hover {
+  transform: translateY(-4px);
+}
+
+.cta-title {
+  font-weight: 700;
+  font-size: 2rem;
+  color: #1f3c2e;
+}
+
+.cta-subtitle {
+  color: #5f7c6f;
+  font-size: 1.1rem;
+}
+
+.cta-card .btn {
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 14px 28px;
+}
+
+
+.footer-section {
+    background: #1b1b1b;
+    padding: 70px 0 40px;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #bbb;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #8bc34a;
+}
+
+.footer-links a.active {
+    color: #8bc34a !important;
+}
+
+.footer-social {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a2a2a;
+    color: #fff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.footer-social:hover {
+    background: #8bc34a;
+    color: #000;
+    transform: translateY(-5px);
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 40px 0 20px;
+}
+
+.footer-bottom-link {
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-link:hover {
+    color: #8bc34a;
+}
+
+        .custom-navbar {
+  background: #ffffff;
+  padding: 15px 0;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  font-weight: 600;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #333 !important;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  color: #198754 !important;
+}
+
+.navbar-logo {
+  height: 45px;
+  width: auto;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.btn {
+  font-weight: 600;
+}
+
+.nav-link.active {
+    color: #2e7d32 !important;
+}
+
+@media (max-width: 576px) {
+    .navbar-logo {
+        height: 32px;
+        transform: scale(1.3);
+    }
+}
+	</style>
+</head>
+<body style="padding-top: 80px;">
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.png" alt="PetHaven Logo" class="navbar-logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4 text-center">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="shop.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="services.html">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active fw-semibold" href="caretip.html">Care Tips</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0 justify-content-center">
+
+        <input class="form-control form-control-sm" type="search" placeholder="Search">
+
+        <a href="#" class="btn position-relative">
+          <i class="bi bi-cart3 fs-5"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">2</span>
+        </a>
+
+        <a href="login.html" class="btn btn-outline-success btn-sm px-3">
+          Login
+        </a>
+
+        <a href="register.html" class="btn btn-success btn-sm px-3 active-register">
+          Register
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+
+	<section class="care-hero-section">
+		<div class="container">
+			<div class="row align-items-center">
+				
+				<div class="col-lg-6 text-center text-lg-start">
+					
+					<h1 class="hero-title mb-3">
+						Pet Care Tips & Expert Advice
+					</h1>
+
+					<p class="hero-subtitle mb-3">
+						 From daily grooming routines to professional health guidance, 
+          explore everything you need to raise a happy and healthy pet.
+					</p>
+
+					<div class="search-box mb-4">
+						<input type="text" id="tipSearch"  class="form-control form-control-lg"
+                        placeholder="Search care tips...">
+					</div>
+
+					<div class="category-links d-flex flex-wrap gap-2">
+						<a href="#" class="btn btn-outline-success btn-sm">Dog Care</a>
+                        <a href="#" class="btn btn-outline-success btn-sm">Cat Care</a>
+                        <a href="#" class="btn btn-outline-success btn-sm">Health</a>
+                        <a href="#" class="btn btn-outline-success btn-sm">Grooming</a>
+                       <a href="#" class="btn btn-outline-success btn-sm">Nutrition</a>
+                       <a href="#" class="btn btn-outline-success btn-sm">Training</a>
+					</div>
+
+				</div>
+
+				<div class="col-lg-6 text-center mt-5 mt-lg-0">
+					<img src="carehero.jpg" class="img-fluid rounded shadow hero-image"
+                     alt="Pet Care guidance">
+				</div>
+
+			</div>
+		</div>
+	</section>
+
+	<section class="care-category-section py-5 bg-white">
+		<div class="container">
+			
+			<div class="text-center mb-4">
+				<h2 class="fw-bold">Browse by Category</h2>
+				<p class="text-muted">Find expert advice tailored to your pet’s needs.</p>
+			</div>
+
+			<div class="category-wrapper text-center">
+				<button class="btn btn-success category-btn active" data-filter="all">All</button>
+                <button class="btn btn-outline-success category-btn" data-filter="dog">Dog Care</button>
+                <button class="btn btn-outline-success category-btn" data-filter="cat">Cat Care</button>
+                <button class="btn btn-outline-success category-btn" data-filter="health">Health</button>
+                <button class="btn btn-outline-success category-btn" data-filter="grooming">Grooming</button>
+                <button class="btn btn-outline-success category-btn" data-filter="nutrition">Nutrition</button>
+                <button class="btn btn-outline-success category-btn" data-filter="training">Training</button>
+
+			</div>
+
+		</div>
+	</section>
+
+	<section class="featured-section py-5 bg-light">
+		<div class="container">
+			
+			<div class="text-center mb-5">
+				<h2 class="fw-bold">Featured Articles</h2>
+				<p class="text-muted">Expert insights and essential tips for your pet’s wellbeing.</p>
+			</div>
+
+			<div class="row g-4">
+				
+				<div class="col-lg-6">
+					<div class="featured-card featured-large h-100">
+						
+						<div class="position-relative">
+							<img src="featured1.jpg" class="img-fluid w-100 featured-img" alt="Puppy vaccination">
+							<span class="badge bg-success category-badge">Health</span>
+						</div>
+
+						<div class="p-4">
+							<h4 class="fw-bold">Complete Guide to Puppy Vaccinations</h4>
+							<p class="text-muted">
+								Everything new pet parents need to know about vaccination schedules and protection.
+							</p>
+							<a href="#" class="read-more">Read More →</a>
+						</div>
+
+					</div>
+				</div>
+
+				<div class="col-lg-6">
+					<div class="row g-4">
+						
+						<div class="col-12">
+							<div class="featured-card h-100">
+								
+								<div class="position-relative">
+									<img src="featured3.jpg" class="img-fluid w-100 featured-img-small" alt="Dog nutrition">
+									<span class="badge bg-success category-badge">Nutrition</span>
+								</div>
+
+								<div class="p-3">
+									<h5 class="fw-bold">Top 10 Healthy Foods for Dogs</h5>
+									<p class="text-muted small">
+										 Improve your dog’s health with balanced nutrition choices.
+									</p>
+									<a href="#" class="read-more">Read More →</a>
+								</div>
+
+							</div>
+						</div>
+
+						<div class="col-12">
+							<div class="featured-card h-100">
+								
+								<div class="position-relative">
+									<img src="featured4.jpg" class="img-fluid w-100 featured-img-small" alt="Cat anxiety" loading="lazy">
+									<span class="badge bg-success category-badge">Behavior</span>
+								</div>
+
+								<div class="p-3">
+									<h5 class="fw-bold">How to Reduce Anxiety in Cats</h5>
+									<p class="text-muted small">
+										Learn calming techniques to help your cat feel secure.
+									</p>
+									<a href="#" class="read-more">Read More →</a>
+								</div>
+
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+	<section class="latest-section py-5">
+		<div class="container">
+			
+			<div class="text-center mb-5">
+				<h2 class="fw-bold">Latest Care Tips</h2>
+				<p class="text-muted">Stay updated with expert advice and pet care insights.</p>
+			</div>
+
+			<div class="row g-4" id="tipsContainer">
+				
+				<div class="col-md-6 col-lg-4 tip-card dog">
+					<div class="article-card">
+						<div class="position-relative">
+							<img src="tip1.jpg" class="img-fluid w-100 article-img" loading="lazy">
+							<span class="badge bg-success category-badge">Dog Care</span>
+							<span class="bookmark-icon">♡</span>
+						</div>
+						<div class="p-3">
+							<h5 class="fw-bold">Daily Grooming Routine for Dogs</h5>
+							<p class="text-muted small">
+								Keep your dog clean and healthy with simple daily grooming habits.
+							</p>
+							<div class="d-flex justify-content-between align-items-center">
+								<small class="text-muted">5 min read</small>
+								<a href="#" class="read-more">Read More →</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6 col-lg-4 tip-card cat">
+					<div class="article-card">
+						<div class="position-relative">
+							<img src="tip2.jpg" class="img-fluid w-100 article-img" loading="lazy">
+							<span class="badge bg-success category-badge">Cat Care</span>
+							<span class="bookmark-icon">♡</span>
+						</div> 
+						<div class="p-3">
+							<h5 class="fw-bold">Best Diet for Senior Cats</h5>
+							<p class="text-muted small">
+								 Discover nutritional changes needed for aging cats.
+							</p>
+							<div class="d-flex justify-content-between align-items-center">
+								<small class="text-muted">4 min read</small>
+								<a href="#" class="read-more">Read More →</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="text-center mt-5">
+				<button id="loadMoreBtn" class="btn btn-success px-4 py-2">
+					Load More
+				</button>
+			</div>
+
+		</div>
+	</section>
+
+	<section class="trending-section py-5">
+		<div class="container">
+			
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h2 class="fw-bold">Trending Care Tips</h2>
+
+				<div>
+					<button class="btn btn-sm btn-outline-success me-2 trend-filter active" data-type="all">All Time</button>
+					<button class="btn btn-sm btn-outline-success trend-filter" data-type="week">This Week</button>
+				</div> 
+			</div>
+
+			<div id="trendingList">
+				
+				<div class="trending-item d-flex align-items-center mb-4" data-type="all week">
+					<div class="rank-number">1</div>
+
+					<img src="trend1.jpg" class="trend-img rounded me-3" alt="Dog health check">
+
+					<div class="flex-grow-1">
+						<h6 class="mb-1 fw-bold">5 Signs Your Dog Needs a Vet Visit</h6>
+						<small class="text-muted">Health • 2.4k views</small>
+						<span class="badge bg-danger ms-2">Trending</span>
+					</div>
+				</div>
+
+				<div class="trending-item d-flex align-items-center mb-4" data-type="all">
+					<div class="rank-number">2</div>
+
+					<img src="trending2.jpg" class="trend-img rounded me-3" alt="Senior cat diet">
+
+					<div class="flex-grow-1">
+						<h6 class="mb-1 fw-bold">Best Diet for Senior Cats</h6>
+						<small class="text-muted">Nutrition • 1.8k views</small>
+					</div>
+				</div>
+
+				<div class="trending-item d-flex align-items-center mb-4" data-type="all week">
+					<div class="rank-number">3</div>
+
+					<img src="trending3.jpg" class="trend-img rounded me-3" alt="Dog grooming routine">
+
+					<div class="flex-grow-1">
+						<h6 class="mb-1 fw-bold">How Often Should You Groom a Dog?</h6>
+						<small class="text-muted">Grooming • 1.5k views</small>
+						<span class="badge bg-warning text-dark ms-2">This Week</span>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+
+	<section class="health-banner py-4">
+  <div class="container">
+    <div class="alert alert-warning d-flex flex-column flex-md-row align-items-center justify-content-between shadow-sm rounded-4" id="safetyBanner">
+      
+      <div class="d-flex align-items-center mb-3 mb-md-0">
+        <i class="bi bi-exclamation-triangle-fill fs-3 me-3 text-danger"></i>
+        <div>
+          <h6 class="mb-1 fw-bold" id="safetyTitle">Prevent Heatstroke in Dogs</h6>
+          <p class="mb-0 small text-muted" id="safetyText">
+            Avoid midday walks and always provide fresh water during summer.
+          </p>
+        </div>
+      </div>
+
+      <a href="#" class="btn btn-danger btn-sm px-4 rounded-pill">
+        Learn More
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="health-safety py-5 bg-light">
+	<div class="container">
+		<div class="text-center mb-4">
+			<h2 class="fw-bold">Pet Health & Safety Tips</h2>
+      <p class="text-muted">Stay informed to keep your pets safe and healthy.</p>
+		</div>
+
+		<div class="row g-4">
+			<div class="col-md-4">
+				<div class="card safety-card h-100 shadow-sm border-0 rounded-4 p-3 text-center">
+					<div class="icon-circle bg-danger-subtle text-danger mb-3 mx-auto">
+						 <i class="bi bi-thermometer-sun"></i>
+					</div>
+					<h6 class="fw-bold">Heatstroke Prevention</h6>
+          <p class="text-muted small">
+            Walk dogs early morning or late evening to avoid heat risks.
+          </p>
+          <a href="#" class="small text-danger fw-semibold">Read More</a>
+				</div>
+			</div>
+
+			<div class="col-md-4">
+				<div class="card safety-card h-100 shadow-sm border-0 rounded-4 p-3 text-center">
+					<div class="icon-circle bg-primary-subtle text-primary mb-3 mx-auto">
+						<i class="bi bi-shield-check"></i>
+					</div>
+					<h6 class="fw-bold">Vaccination Reminder</h6>
+          <p class="text-muted small">
+            Keep vaccination schedules up to date for disease prevention.
+          </p>
+          <a href="#" class="small text-primary fw-semibold">Read More</a>
+				</div>
+			</div>
+
+
+		</div>
+	</div>
+</section>
+
+<section class="container my-5">
+
+  <div class="search-filter-wrapper p-4 rounded-4 shadow-sm">
+
+    <div class="row g-3 align-items-center">
+
+     
+      <div class="col-lg-4 col-md-12">
+        <div class="input-group">
+          <span class="input-group-text bg-white">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" id="searchInput" class="form-control"
+                 placeholder="Search care tips...">
+        </div>
+      </div>
+
+     
+      <div class="col-lg-2 col-md-4">
+        <select id="petFilter" class="form-select">
+          <option value="all">All Pets</option>
+          <option value="dog">Dog</option>
+          <option value="cat">Cat</option>
+        </select>
+      </div>
+
+    
+      <div class="col-lg-3 col-md-4">
+        <select id="topicFilter" class="form-select">
+          <option value="all">All Topics</option>
+          <option value="nutrition">Nutrition</option>
+          <option value="health">Health</option>
+          <option value="training">Training</option>
+        </select>
+      </div>
+
+      
+      <div class="col-lg-2 col-md-4">
+        <button id="clearFilters" class="btn btn-outline-secondary w-100">
+          Clear Filters
+        </button>
+      </div>
+
+    </div>
+
+    
+    <div class="mt-3">
+      <small id="resultCount" class="text-muted"></small>
+    </div>
+
+  </div>
+
+
+<div class="row g-4" id="filterTipsContainer">
+	
+	<div class="col-md-4 tip-card dog nutrition">
+		 <div class="card p-3">
+      <h6>Best Diet for Senior Dogs</h6>
+    </div>
+	</div>
+
+	<div class="col-md-4 tip-card cat health">
+		<div class="card p-3">
+      <h6>Common Cat Vaccinations</h6>
+    </div>
+	</div>
+
+	<div class="col-md-4 tip-card dog training">
+		 <div class="card p-3">
+      <h6>Puppy Basic Commands</h6>
+    </div>
+	</div>
+
+</div>
+
+</section>
+
+<section class="newsletter-section py-5">
+	<div class="container">
+		<div class="row justify-content-center text-center">
+			<div class="col-lg-8">
+				
+				<h2 class="newsletter-title mb-3">
+					Stay Updated with Expert Pet Care Tips
+				</h2>
+
+				 <p class="newsletter-subtitle mb-4">
+          Get weekly health tips, seasonal care advice, and exclusive pet wellness insights delivered straight to your inbox.
+        </p>
+
+         <form id="newsletterForm" class="newsletter-form">
+          <div class="row g-2 justify-content-center">
+            <div class="col-md-8">
+              <input type="email" 
+                     id="newsletterEmail"
+                     class="form-control form-control-lg"
+                     placeholder="Enter your email address"
+                     required>
+            </div>
+            <div class="col-md-4 d-grid">
+              <button type="submit" class="btn btn-success btn-lg">
+                Subscribe Now
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="newslettermessage" class="mt-3"></div>
+
+        <p class="trust-note mt-3">
+           No spam. Unsubscribe anytime.
+        </p> 
+
+
+			</div>
+		</div>
+	</div>
+</section>
+
+
+<section class="soft-cta-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+
+        <div class="cta-card p-5">
+
+          <h2 class="cta-title mb-3">
+            Give Your Pet the Best Care They Deserve
+          </h2>
+
+          <p class="cta-subtitle mb-4">
+            Discover expert-backed tips tailored to your pet’s age, breed, and lifestyle.
+          </p>
+
+          <a href="#" class="btn btn-success btn-lg px-4">
+            Explore Care Guides
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section text-light">
+    <div class="container">
+        
+        <div class="row g-4">
+            
+            
+            <div class="col-md-6 col-lg-3">
+                <h4 class="fw-bold mb-3">PetHaven</h4>
+                <p class="small text-light opacity-75">
+                    A safe haven for your beloved pets. Premium products, expert care,
+                    and trusted services — all in one place.
+                </p>
+
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            
+            <div class="col-md-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Quick Links</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="caretips.html" class="active fw-semibold">Care Tips</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+           
+            <div class="col-md-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Our Services</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="#">Pet Grooming</a></li>
+                    <li><a href="#">Veterinary Care</a></li>
+                    <li><a href="#">Pet Training</a></li>
+                    <li><a href="#">Pet Boarding</a></li>
+                    <li><a href="#">Adoption</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="col-md-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Contact Us</h6>
+
+                <p class="small mb-2">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Thrissur, Kerala, India
+                </p>
+                <p class="small mb-2">
+                    <i class="bi bi-telephone-fill me-2"></i> +91 7306815553
+                </p>
+                <p class="small">
+                    <i class="bi bi-envelope-fill me-2"></i> support@pethaven.com
+                </p>
+
+                <div class="small text-light opacity-75 mt-3">
+                    <i class="bi bi-shield-lock-fill"></i> Secure & Trusted Platform
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+            <p class="mb-2 mb-md-0">
+                 © 2026 PetHaven. All rights reserved.
+            </p>
+
+            <div class="d-flex gap-3">
+                <a href="#" class="footer-bottom-link">Privacy Policy</a>
+                <a href="#" class="footer-bottom-link">Terms</a>
+                <a href="#" class="footer-bottom-link">Refund Policy</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+ 
+
+  const searchInput = document.getElementById("tipSearch");
+  const categoryButtons = document.querySelectorAll(".category-btn");
+  const tipCards = document.querySelectorAll("#tipsContainer .tip-card");
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+  const trendFilters = document.querySelectorAll(".trend-filter");
+  const trendingItems = document.querySelectorAll(".trending-item");
+
+  const safetyTitle = document.getElementById("safetyTitle");
+  const safetyText = document.getElementById("safetyText");
+
+  let currentCategory = "all";
+  let currentSearch = "";
+  let visibleCount = 6;
+
+
+ 
+
+  function filterAndDisplay() {
+
+    let filteredCards = [];
+
+    tipCards.forEach(card => {
+
+      const text = card.innerText.toLowerCase();
+      const matchesSearch = text.includes(currentSearch);
+      const matchesCategory =
+        currentCategory === "all" ||
+        card.classList.contains(currentCategory);
+
+      if (matchesSearch && matchesCategory) {
+        filteredCards.push(card);
+      }
+
+      card.classList.add("d-none");
+    });
+
+    filteredCards.forEach((card, index) => {
+      if (index < visibleCount) {
+        card.classList.remove("d-none");
+      }
+    });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.style.display =
+        filteredCards.length > visibleCount ? "inline-block" : "none";
+    }
+  }
+
+
+
+
+  if (searchInput) {
+    searchInput.addEventListener("keyup", function () {
+      currentSearch = this.value.toLowerCase();
+      visibleCount = 6;
+      filterAndDisplay();
+    });
+  }
+
+
+
+
+  categoryButtons.forEach(button => {
+    button.addEventListener("click", function () {
+
+      categoryButtons.forEach(btn => {
+        btn.classList.remove("active", "btn-success");
+        btn.classList.add("btn-outline-success");
+      });
+
+      this.classList.add("active", "btn-success");
+      this.classList.remove("btn-outline-success");
+
+      currentCategory = this.getAttribute("data-filter");
+      visibleCount = 6;
+
+      filterAndDisplay();
+    });
+  });
+
+
+
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", function () {
+      visibleCount += 3;
+      filterAndDisplay();
+    });
+  }
+
+
+
+  document.querySelectorAll(".featured-card").forEach(card => {
+    card.addEventListener("click", function (e) {
+      if (!e.target.classList.contains("read-more")) {
+        const link = this.querySelector("a");
+        if (link) window.location = link.getAttribute("href");
+      }
+    });
+  });
+
+
+  
+
+  document.querySelectorAll(".bookmark-icon").forEach(icon => {
+    icon.addEventListener("click", function (e) {
+      e.stopPropagation();
+      this.classList.toggle("active");
+      this.innerText = this.classList.contains("active") ? "♥" : "";
+    });
+  });
+
+
+
+  trendingItems.forEach((item, index) => {
+    const rank = item.querySelector(".rank-number");
+    if (rank) rank.innerText = index + 1;
+  });
+
+  trendFilters.forEach(btn => {
+    btn.addEventListener("click", function () {
+
+      trendFilters.forEach(b => {
+        b.classList.remove("active", "btn-success");
+        b.classList.add("btn-outline-success");
+      });
+
+      this.classList.add("active", "btn-success");
+      this.classList.remove("btn-outline-success");
+
+      const type = this.getAttribute("data-type");
+
+      trendingItems.forEach(item => {
+        const itemType = item.getAttribute("data-type");
+
+        if (type === "all" || itemType.includes(type)) {
+          item.classList.remove("d-none");
+        } else {
+          item.classList.add("d-none");
+        }
+      });
+    });
+  });
+
+
+
+
+  const tips = [
+    {
+      title: "Prevent Heatstroke in Dogs",
+      text: "Avoid midday walks and always provide fresh water during summer."
+    },
+    {
+      title: "Protect Pets During Monsoon",
+      text: "Dry paws properly to prevent fungal infections."
+    },
+    {
+      title: "Firecracker Anxiety Safety",
+      text: "Create a quiet safe space during festival fireworks."
+    }
+  ];
+
+  let index = 0;
+
+  setInterval(() => {
+    index = (index + 1) % tips.length;
+    if (safetyTitle && safetyText) {
+      safetyTitle.innerText = tips[index].title;
+      safetyText.innerText = tips[index].text;
+    }
+  }, 5000);
+
+
+  
+
+  filterAndDisplay();
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const searchInput = document.getElementById("searchInput");
+  const petFilter = document.getElementById("petFilter");
+  const topicFilter = document.getElementById("topicFilter");
+  const clearBtn = document.getElementById("clearFilters");
+  const cards = document.querySelectorAll(".tip-card");
+  const resultCount = document.getElementById("resultCount");
+
+  function filterTips() {
+
+    const searchValue = searchInput.value.toLowerCase();
+    const petValue = petFilter.value;
+    const topicValue = topicFilter.value;
+
+    let visible = 0;
+
+    cards.forEach(card => {
+
+      const text = card.innerText.toLowerCase();
+
+      const matchesSearch = text.includes(searchValue);
+      const matchesPet = petValue === "all" || card.classList.contains(petValue);
+      const matchesTopic = topicValue === "all" || card.classList.contains(topicValue);
+
+      if (matchesSearch && matchesPet && matchesTopic) {
+        card.classList.remove("d-none");
+        visible++;
+      } else {
+        card.classList.add("d-none");
+      }
+
+    });
+
+    resultCount.innerText = visible + " tips found";
+  }
+
+  searchInput.addEventListener("keyup", filterTips);
+  petFilter.addEventListener("change", filterTips);
+  topicFilter.addEventListener("change", filterTips);
+
+  clearBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    petFilter.value = "all";
+    topicFilter.value = "all";
+    filterTips();
+  });
+
+  filterTips();
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("newsletterForm");
+  const emailInput = document.getElementById("newsletterEmail");
+  const messageBox = document.getElementById("newsletterMessage");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
+
+    if (!validateEmail(email)) {
+      messageBox.innerHTML = "<div class='text-danger'>Please enter a valid email address.</div>";
+      return;
+    }
+
+    // Simulate success
+    messageBox.innerHTML = "<div class='text-success'>🎉 Thank you for subscribing!</div>";
+    emailInput.value = "";
+  });
+
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const ctaButton = document.querySelector(".soft-cta-section .btn");
+
+  if (ctaButton) {
+    ctaButton.addEventListener("click", function () {
+      console.log("Soft CTA clicked");
+    });
+  }
+});
+
+
+</script>
+	
+
+</body>
+</html>

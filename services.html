@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Care Services | PetHaven</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      padding-top: 75px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .custom-navbar {
+  background: #ffffff;
+  padding: 15px 0;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  font-weight: 600;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #333 !important;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  color: #198754 !important;
+}
+
+.navbar-logo {
+  height: 45px;
+  width: auto;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.btn {
+  font-weight: 600;
+}
+
+.nav-link.active {
+    color: #2e7d32 !important;
+}
+
+    .service-hero {
+      background: linear-gradient(180deg, #f9fdfb, #ffffff);
+    }
+
+    .service-hero h1 {
+      font-size: 2.6rem;
+    }
+
+    .service-hero p {
+      font-size: 1.05rem;
+      max-width: 520px;
+    }
+
+    .service-img {
+      max-height: 420px;
+    }
+
+    @media (max-width: 768px) {
+      .service-hero {
+        text-align: center;
+      }
+
+      .service-hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+      color: #198754;
+    }
+    .breadcrumb {
+      font-size: 14px;
+    }
+
+    .service-overview {
+      background-color: #ffffff;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .service-overview h2 {
+      font-size: 2.1rem;
+    }
+
+    .service-overview p {
+      max-width: 500px;
+      font-size: 1.05rem;
+    }
+
+    .service-overview .bi {
+      font-size: 1.1rem;
+    }
+
+    .overview-img {
+      max-width: 480px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 768px) {
+      .service-overview {
+        text-align: center;
+      }
+
+      .service-overview p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .service-overview.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-offer {
+      background-color: #f9fdfb;
+    }
+
+    .service-card {
+      display: block;
+      height: 100%;
+      background: #ffffff;
+      padding: 30px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #212529;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+    }
+
+    .service-card .icon {
+      width: 56px;
+      height: 56px;
+      background: #e9f7f1;
+      color: #198754;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 15px;
+      color: #6c757d;
+      margin-bottom: 16px;
+    }
+
+    .service-card .link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #198754;
+    }
+
+    .service-card:focus-visible {
+      outline: 2px solid #198754;
+      outline-offset: 4px;
+    }
+
+    .fade-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-section.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .how-it-work {
+      background-color: #ffffff;
+    }
+
+    .how-step {
+      height: 100%;
+      background: #f9fdf6;
+      padding: 28px 22px;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .how-step:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .step-icon {
+      width: 60px;
+      height: 60px;
+      background: #e9f7f1;
+      color: #198754;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 26px;
+      margin: 0 auto 18px;
+    }
+
+    .how-step h6 {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .how-step p {
+      font-size: 14.5px;
+      color: #6c757d;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .how-step {
+        padding: 24px 18px;
+      }
+    }
+
+    .how-step.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .why-choose-us {
+      background: #ffffff;
+    }
+
+    .why-card {
+      height: 100%;
+      background: #f9fdf6;
+      padding: 28px 22px;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .why-card .icon {
+      height: 56px;
+      width: 56px;
+      margin: 0 auto 16px;
+      background: #e9f7f1;
+      color: #198754;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-size: 24px;
+    }
+
+    .why-card h6 {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .why-card p {
+      font-size: 14.5px;
+      color: #6c757d;
+      margin-bottom: 0;
+    }
+
+    .why-card.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+    @media (max-width: 768px) {
+      .trust-strip {
+        gap: 12px;
+      }
+    }
+
+    .price-section {
+      background: #ffffff;
+    }
+
+    .price-card {
+      height: 100%;
+      background: #f9fdf6;
+      padding: 32px 26px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .price-card.featured {
+      background: #ffffff;
+      border: 2px solid #198754;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #198754;
+      margin: 12px 0;
+    }
+
+    .price span {
+      font-size: 14px;
+      color: #6c757d;
+      font-weight: 400;
+    }
+
+    .price-features li {
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      color: #495057;
+    }
+
+    .price-features i{
+      color: #198754;
+      margin-right: 6px;
+    }
+
+    .price-card.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .booking-section {
+      background: #f8fafc;
+    }
+
+    .booking-form {
+      border: 1px solid #eef1f4;
+    }
+
+    .booking-form .form-control, .booking-form .form-select {
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .booking-form button {
+      padding: 0.8rem;
+      font-weight: 600;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stars {
+      color: #f4c430;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .testimonial-user strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .testimonial-user span {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .faq-section {
+      background: #f9fafd;
+    }
+
+    .faq-accordion .accordion-item {
+      border: none;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .faq-accordion .accordion-button {
+      font-weight: 600;
+      background-color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .faq-accordion .accordion-button:not(.collapsed) {
+      background-color: #e9f5ff;
+      color: #0d6efd;
+    }
+
+    .faq-accordion .accordion-button:focus {
+      box-shadow: none;
+    }
+
+    .faq-accordion .accordion-body {
+      background: #ffffff;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .faq-section .btn {
+      border-radius: 50px;
+    }
+
+    .related-services {
+      background: #f9fafb;
+     }
+    
+    .related-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .related-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .related-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .related-card img {
+        height: 180px;
+      }
+    }
+
+    .final-cta {
+      background: linear-gradient(135deg, #198754, #20c997);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .final-cta.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-box {
+      max-width: 800px;
+      background: rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(6px);
+    }
+
+    .final-cta h2 {
+      letter-spacing: -0.5px;
+    }
+
+    .final-cta .btn {
+      transition: all 0.3s ease;
+    }
+
+    .final-cta .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .footer-section {
+    background: #1b1b1b;
+    padding: 70px 0 40px;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #bbb;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #8bc34a;
+}
+
+.footer-links a.active {
+    color: #8bc34a !important;
+}
+
+.footer-social {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a2a2a;
+    color: #fff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.footer-social:hover {
+    background: #8bc34a;
+    color: #000;
+    transform: translateY(-5px);
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 40px 0 20px;
+}
+
+.footer-bottom-link {
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-link:hover {
+    color: #8bc34a;
+}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.png" alt="PetHaven Logo" class="navbar-logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4 text-center">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="shop.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active fw-semibold" href="services.html">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="caretip.html">Care Tips</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0 justify-content-center">
+
+        <input class="form-control form-control-sm" type="search" placeholder="Search">
+
+        <a href="#" class="btn position-relative">
+          <i class="bi bi-cart3 fs-5"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">2</span>
+        </a>
+
+        <a href="login.html" class="btn btn-outline-success btn-sm px-3">
+          Login
+        </a>
+
+        <a href="register.html" class="btn btn-success btn-sm px-3 active-register">
+          Register
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<section class="service-hero py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      
+      <div class="col-lg-6">
+        
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-3">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Services</li>
+          </ol>
+        </nav>
+
+        <h1 class="fw-bold mb-3">
+          Premium Pet Care Services
+        </h1>
+
+        <p class="text-muted mb-4">
+          From grooming to veterinary care, we offer trusted and
+          compassionate services to keep your pets happy and healthy.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap mb-4">
+          <a href="contact.html" class="btn btn-success btn-lg px-4">
+            Book Appointment
+          </a>
+          <a href="#services-list" class="btn btn-outline-success btn-lg px-4">
+            View Services
+          </a>
+        </div>
+
+        <div class="d-flex gap-4 flex-wrap text-muted small">
+           <span><i class="bi bi-star-fill text-warning"></i> 4.8 Rating</span>
+          <span><i class="bi bi-heart-fill text-danger"></i> 10k+ Happy Pets</span>
+          <span><i class="bi bi-shield-check text-success"></i> Certified Experts</span>
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 text-center">
+        <img src="service.png" alt="Pet Care Services" class="img-fluid service-img">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="service-overview py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      
+      <div class="col-lg-6">
+        
+        <span class="text-success fw-semibold small d-block mb-2">
+          Why Pet Parents Trust Us
+        </span>
+        <h2 class="fw-semibold mb-3">
+          Complete Care, Tailored for Your Pet
+        </h2>
+
+        <p class="text-muted mb-4">
+           Our pet care services are designed to support your pet’s
+          health, comfort, and happiness at every stage of life —
+          delivered by trained professionals who truly care.
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 d-flex gap-2">
+            <i class="bi bi-check-circle-fill text-success"></i>
+            <span>Certified Professionals</span>
+          </div>
+          <div class="col-6 d-flex gap-2">
+            <i class="bi bi-check-circle-fill text-success"></i>
+            <span>Safe & Hygienic Care</span>
+          </div>
+          <div class="col-6 d-flex gap-2">
+            <i class="bi bi-check-circle-fill text-success"></i>
+            <span>Personalized Attention</span>
+          </div>
+          <div class="col-6 d-flex gap-2">
+            <i class="bi bi-check-circle-fill text-success"></i>
+            <span>Modern Equipment</span>
+          </div>
+        </div>
+
+        <div>
+          <h6 class="fw-semibold mb-2">Ideal for:</h6>
+          <div class="d-flex flex-wrap gap-2">
+             <span class="badge bg-light text-dark border">Dogs & Cats</span>
+            <span class="badge bg-light text-dark border">All Breeds</span>
+            <span class="badge bg-light text-dark border">Puppies & Seniors</span>
+            <span class="badge bg-light text-dark border">First-time Pet Parents</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 text-center">
+        <img src="service-overview.jpg" alt="Professional pet care  specialists with happy pets" class="img-fluid overview-img" loading="lazy">
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="fade-section service-offer py-5" id="services-list">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <span class="text-success fw-semibold small d-block mb-2">
+        Our Services
+      </span>
+      <h2 class="fw-semibold mb-3">What We Offer</h2>
+      <p class="text-muted mx-auto" style="max-width: 560px;">
+        Comprehensive pet care services designed to support your pet’s
+        health, comfort, and happiness at every stage of life.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-lg-4 col-md-6">
+        <a href="services.html#grooming" class="service-card">
+          <div class="icon">
+             <i class="bi bi-scissors"></i>
+          </div>
+          <h5>Pet Grooming</h5>
+          <p>
+            Professional bathing, trimming, and hygiene care
+            for a clean and happy pet.
+          </p>
+          <span class="link">Learn more →</span>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="services.html#vet" class="service-card">
+          <div class="icon">
+            <i class="bi bi-heart-pulse"></i>
+          </div>
+          <h5>Veterinary Care</h5>
+          <p>
+            Preventive checkups, treatments, and medical care
+            by certified veterinarians.
+          </p>
+          <span class="link">Learn more →</span>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="services.html#training" class="service-card">
+          <div class="icon">
+            <i class="bi bi-award"></i>
+          </div>
+          <h5>Pet Training</h5>
+          <p>
+            Obedience and behavior training programs tailored
+            to your pet’s needs.
+          </p>
+           <span class="link">Learn more →</span>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="services.html#boarding" class="service-card">
+          <div class="icon">
+            <i class="bi bi-house-heart"></i>
+          </div>
+          <h5>Pet Boarding</h5>
+          <p>
+            Safe, comfortable stays with attentive care
+            while you’re away.
+          </p>
+          <span class="link">Learn more →</span>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="services.html#adoption" class="service-card">
+          <div class="icon">
+            <i class="bi bi-people"></i>
+          </div>
+          <h5>Pet Adoption</h5>
+          <p>
+            Helping pets find loving homes and families
+            that truly care.
+          </p>
+          <span class="link">Learn more →</span>
+        </a>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <a href="services.html#wellness" class="service-card">
+          <div class="icon">
+             <i class="bi bi-shield-check"></i>
+          </div>
+           <h5>Wellness Checks</h5>
+          <p>
+            Routine health screenings to keep your pet
+            healthy and active.
+          </p>
+          <span class="link">Learn more →</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="how-it-work py-5">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <span class="text-success fw-semibold small d-block mb-2">
+        Simple & Stress-Free
+      </span>
+      <h2 class="fw-semibold mb-3">How It Works</h2>
+      <p class="text-muted mx-auto" style="max-width: 560px">
+        Getting the best care for your pet is easy. Just follow these simple steps
+        and we’ll take care of the rest.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="how-step">
+          <div class="step-icon">
+            <i class="bi bi-grid"></i>
+          </div>
+          <h6>Choose Your Service</h6>
+          <p>
+            Select grooming, vet care, training, boarding, or adoption.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="how-step">
+          <div class="step-icon">
+            <i class="bi bi-calendar-check"></i>
+          </div>
+          <h6>Book or Apply</h6>
+          <p>
+            Schedule an appointment or submit an adoption application.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="how-step">
+          <div class="step-icon">
+             <i class="bi bi-house-heart"></i>
+          </div>
+          <h6>Visit / Pickup / Stay</h6>
+          <p>
+             Bring your pet in, request pickup, or enjoy a safe boarding stay.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="how-step">
+          <div class="step-icon">
+            <i class="bi bi-emoji-smile"></i>
+          </div>
+          <h6>Happy & Healthy Pet</h6>
+          <p>
+             Your pet returns comfortable, cared for, and feeling great.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="contact.html" class="btn btn-success btn-lg px-4">
+        Book in Under 2 Minutes
+      </a>
+      <p class="text-muted small mt-2">
+        No hidden fees • Trusted professionals • Pet-first care
+      </p>
+    </div>
+
+
+  </div>
+</section>
+
+<section class="why-choose-us fade-section py-5">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <span class="text-success fw-semibold small d-block mb-2">
+        Pet Parents' First Choice
+      </span>
+      <h2 class="fw-semibold mx-auto">Why Choose PetHaven</h2>
+      <p class="text-muted mx-auto" style="max-width: 560px">
+        Because your pet deserves expert care, genuine compassion,
+        and a place where safety always comes first.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-lg-4 col-md-6">
+        <div class="why-card">
+          <div class="icon"><i class="bi bi-patch-check"></i></div>
+            <h6>Certified Professionals</h6>
+            <p>Trained groomers, vets, and caretakers you can fully trust.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="why-card">
+           <div class="icon"><i class="bi bi-patch-check"></i></div>
+          <h6>Pet-First Safety</h6>
+          <p>Strict hygiene, monitoring, and gentle handling protocols.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="why-card">
+          <div class="icon"><i class="bi bi-currency-rupee"></i></div>
+          <h6>Transparent Pricing</h6>
+          <p>No hidden fees. Clear costs before you book.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="why-card">
+           <div class="icon"><i class="bi bi-heart"></i></div>
+          <h6>Personalized Care</h6>
+          <p>Every pet receives attention tailored to their needs.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="why-card">
+           <div class="icon"><i class="bi bi-house-heart"></i></div>
+          <h6>Modern Facilities</h6>
+          <p>Clean, comfortable spaces with advanced equipment.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="why-card">
+          <div class="icon"><i class="bi bi-emoji-smile"></i></div>
+          <h6>Trusted by Thousands</h6>
+          <p>10,000+ happy pets and counting.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="trust-strip text-center mt-5">
+       <span><i class="bi bi-star-fill text-warning"></i> 4.8 Rating</span>
+  <span><i class="bi bi-heart-fill text-danger"></i> 10k+ Pets Served</span>
+  <span><i class="bi bi-shield-check text-success"></i> Certified Experts</span>
+  <span><i class="bi bi-clock-history"></i> 8+ Years Experience</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="price-section fade-section py-5">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <span class="text-success fw-semibold small d-block mb-2">
+        Simple & Transparent Pricing
+      </span>
+      <h2 class="fw-semibold">Choose the Right Care Plan</h2>
+      <p class="text-muted mx-auto" style="max-width: 560px">
+        Flexible packages designed for every pet’s needs — no hidden fees,
+        just honest care.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      
+      <div class="col-lg-4 col-md-6">
+        <div class="price-card">
+          <h6 class="fw-semibold">Basic Care</h6>
+          <div class="price">
+            ₹999 <span>/ visit</span>
+          </div>
+          <p class="text-muted small mb-3">
+             Perfect for occasional grooming or checkups.
+          </p>
+
+          <ul class="list-unstyled price-features">
+            <li><i class="bi bi-check-circle-fill"></i> Basic Grooming</li>
+            <li><i class="bi bi-check-circle-fill"></i> Health Inspection</li>
+            <li><i class="bi bi-check-circle-fill"></i> Hygiene Care</li>
+          </ul>
+
+          <a href="contact.html" class="btn btn-outline-success w-100 mt-3">
+            Get Started
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="price-card featured">
+          <span class="badge bg-success mb-3 d-inline-block">Most Popular</span>
+          <h6 class="fw-semibold">Standard Care</h6>
+          <div class="price">
+            ₹2,499 <span>/ visit</span>
+          </div>
+          <p class="text-muted small mb-3">
+            Complete care for regular pet parents.
+          </p>
+
+          <ul class="list-unstyled price-features">
+             <li class="fw-semibold"><i class="bi bi-check-circle-fill"></i> Full Grooming</li>
+            <li><i class="bi bi-check-circle-fill"></i> Vet Health Check</li>
+            <li><i class="bi bi-check-circle-fill"></i> Priority Booking</li>
+            <li><i class="bi bi-check-circle-fill"></i> Free Consultation</li>
+          </ul>
+
+          <a href="contact.html" class="btn btn-success w-100 mt-3">
+            Book Now
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="price-card">
+          <h6 class="fw-semibold">Premium Care</h6>
+          <div class="price">
+            ₹5,999 <span>/ month</span>
+          </div>
+          <p class="text-muted small mb-3">
+             Ultimate care with VIP treatment.
+          </p>
+
+          <ul class="list-unstyled price-features">
+             <li><i class="bi bi-check-circle-fill"></i> Monthly Grooming</li>
+            <li><i class="bi bi-check-circle-fill"></i> Vet Visits Included</li>
+            <li><i class="bi bi-check-circle-fill"></i> Boarding Discounts</li>
+            <li><i class="bi bi-check-circle-fill"></i> Dedicated Support</li>
+          </ul>
+
+          <a href="contact.html" class="btn btn-outline-success w-100 mt-3">
+            Choose Premium
+          </a>
+        </div>
+      </div>
+
+
+    </div>
+
+    <p class="text-center text-muted small mt-4">
+      No hidden charges • Cancel anytime • Pet-first guarantee
+    </p>
+
+
+  </div>
+</section>
+
+<section class="booking-section py-5 fade-section" id="booking">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Book a Service or Send an Enquiry</h2>
+          <p class="text-muted">
+            Quick response • No obligation • Your pet’s safety comes first
+          </p>
+        </div>
+
+        <form id="bookingForm" class="booking-form shadow-sm p-4 rounded-4 bg-white">
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" name="phone"
+       class="form-control"
+       inputmode="numeric"
+       pattern="[0-9]{10}"
+       placeholder="10-digit mobile number"
+       required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Service Type</label>
+              <select class="form-select" required>
+                <option value="">Select a service</option>
+                <option>Grooming</option>
+                <option>Boarding</option>
+                <option>Training</option>
+                <option>Adoption</option>
+                <option>Veterinary Care</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Preferred Date</label>
+              <input type="date" name="date" class="form-control">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Pet Type</label>
+              <select class="form-select" name="service">
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Fish</option>
+                <option>Bird</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Message (Optional)</label>
+              <textarea class="form-control" rows="3" placeholder="Any special needs or questions?"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 mt-4">
+            Book Now / Send Enquiry
+          </button>
+
+          <p class="text-center text-muted small mt-2">
+            We’ll contact you within 24 hours
+          </p>
+
+          <div id="successMessage"
+     class="alert alert-success mt-3 d-none"
+     aria-live="polite">
+            Thank you! Your request has been received.
+          </div>
+
+
+        </form>
+
+        <div class="text-center mt-4">
+          <p class="fw-semibold mb-2">Prefer instant contact?</p>
+          <a href="#" class="btn btn-outline-success me-2">
+            WhatsApp Us
+          </a>
+          <a href="https://wa.me/917306815553"
+   target="_blank"
+   class="btn btn-outline-success">
+            Call Now
+          </a>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section py-5 bg-light fade-section">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">What Pet Parents Say</h2>
+      <p class="text-muted">
+        Real experiences from pet owners who trusted us with their pets
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="testimonial-text">
+            “The grooming service was amazing! My Golden Retriever came back
+            happy, clean, and smelling great.”
+          </p>
+          <div class="testimonial-user">
+            <strong>Ethan Parker</strong>
+            <span>Dog Grooming</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="testimonial-text">
+            “The vet consultation was very professional and calming.
+            My cat recovered quickly.”
+          </p>
+          <div class="testimonial-user">
+            <strong>Ava Mitchell</strong>
+            <span>Veterinary Care</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-2">★★★★☆</div>
+          <p class="testimonial-text">
+            “Boarding was safe and clean. I received daily updates,
+            which gave me peace of mind.”
+          </p>
+          <div class="testimonial-user">
+            <strong>Victor Stone</strong>
+            <span>Pet Boarding</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="testimonial-card h-100">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="testimonial-text">
+            “The adoption team guided us perfectly.
+            Our new puppy settled in beautifully.”
+          </p>
+          <div class="testimonial-user">
+            <strong>Maya Bennett</strong>
+            <span>Pet Adoption</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4 text-muted small">
+      ⭐ Rated 4.8/5 by 1,200+ happy pet parents
+    </div>
+
+  </div>
+</section>
+
+<section class="faq-section py-5 fade-section">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Frequently Asked Questions</h2>
+      <p class="text-muted">
+        Everything you need to know before booking our services
+      </p>
+    </div>
+
+    <div class="accordion faq-accordion" id="faqAccordion">
+      
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+          Is your pet grooming safe?
+        </button>
+      </h2>
+      <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="faqAccordion">
+        <div class="accordion-body">
+          Yes, our trained professionals use <strong>pet-safe products</strong>
+            and follow strict hygiene standards to ensure your pet’s safety.
+        </div>
+      </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+            Do I need to book in advance?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+             We recommend booking at least 24 hours in advance
+            to secure your preferred time slot.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+            What if I need to cancel my booking?
+          </button>
+        </h2>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            You can cancel or reschedule up to 6 hours before your appointment
+            without any charges.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+            Do you handle aggressive or anxious pets?
+          </button>
+        </h2>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, our team is trained to handle anxious pets calmly.
+            Please inform us beforehand for better preparation.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+      <p class="mb-3">Still have questions?</p>
+      <a href="#booking" class="btn btn-success px-4 py-2">
+        Contact / Book Now
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="related-services py-5 fade-section">
+  <div class="container">
+    
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Explore Other Services Your Pet May Love</h2>
+      <p class="text-muted">
+        Discover additional services designed to keep your pet happy and healthy.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-lg-4 col-md-6">
+         <div class="related-card h-100">
+          <img src="bording.jpg" class="img-fluid rounded-top"
+     alt="Pet Boarding"
+     loading="lazy">
+
+          <div class="card-body p-4">
+            <h5 class="fw-bold">Pet Boarding</h5>
+            <p class="text-muted">
+               Safe and comfortable stay while you're away.
+            </p>
+
+            <ul class="list-unstyled small mb-3">
+               <li>Climate-controlled rooms</li>
+              <li>Daily playtime</li>
+              <li>24/7 supervision</li>
+            </ul>
+
+            <a href="services.html#boarding" class="btn btn-outline-success w-100">
+              View Service
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="related-card h-100">
+          <img src="top.jpg" class="img-fluid rounded-top" alt="Veterinary Care">
+
+          <div class="card-body p-4">
+            <h5 class="fw-bold">Veterinary Care</h5>
+            <p class="text-muted">
+              Professional health care for your beloved pet.
+            </p>
+            
+            <ul class="list-unstyled small mb-3">
+               <li>Regular checkups</li>
+              <li>Vaccinations</li>
+              <li>Emergency support</li>
+            </ul>
+
+            <a href="services.html#vet" class="btn btn-outline-success w-100">
+              View Service
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="related-card h-100">
+          <img src="trainer2.jpg" class="img-fluid rounded-top" alt="Pet Training">
+
+          <div class="card-body p-4">
+             <h5 class="fw-bold">Pet Training</h5>
+            <p class="text-muted">
+              Behavioral training for a happier relationship.
+            </p>
+
+            <ul class="list-unstyled small mb-3">
+               <li>Obedience training</li>
+              <li>Puppy basics</li>
+              <li>Behavior correction</li>
+            </ul>
+
+            <a href="services.html#training" class="btn btn-outline-success w-100">
+              View Service
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+</section>
+
+<section class="final-cta py-5 text-center text-white">
+  <div class="container">
+    <div class="cta-box mx-auto p-5 rounded-4">
+      
+      <h2 class="fw-bold display-5 mb-3">
+        Give Your Pet the Care They Truly Deserve
+      </h2>
+
+      <p class="lead mb-4">
+       Trusted grooming, veterinary care, boarding and training services —
+        all under one roof. 
+      </p>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+        
+        <a href="contact.html" class="btn btn-light btn-lg px-4 fw-semibold">
+          Book Appointment
+        </a>
+
+        <a href="tel:+917306815553" class="btn btn-outline-light btn-lg px-4 fw-semibold">
+          Call Now
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section text-light">
+    <div class="container">
+        
+        <div class="row g-4">
+            
+            
+            <div class="col-md-6 col-lg-3">
+                <h4 class="fw-bold mb-3">PetHaven</h4>
+                <p class="small text-light opacity-75">
+                    A safe haven for your beloved pets. Premium products, expert care,
+                    and trusted services — all in one place.
+                </p>
+
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            
+            <div class="col-md-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Quick Links</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html" class="active fw-semibold">Services</a></li>
+                    <li><a href="caretips.html">Care Tips</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+           
+            <div class="col-md-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Our Services</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="#">Pet Grooming</a></li>
+                    <li><a href="#">Veterinary Care</a></li>
+                    <li><a href="#">Pet Training</a></li>
+                    <li><a href="#">Pet Boarding</a></li>
+                    <li><a href="#">Adoption</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="col-md-6 col-lg-3">
+                <h6 class="fw-semibold mb-3">Contact Us</h6>
+
+                <p class="small mb-2">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Thrissur, Kerala, India
+                </p>
+                <p class="small mb-2">
+                    <i class="bi bi-telephone-fill me-2"></i> +91 7306815553
+                </p>
+                <p class="small">
+                    <i class="bi bi-envelope-fill me-2"></i> support@pethaven.com
+                </p>
+
+                <div class="small text-light opacity-75 mt-3">
+                    <i class="bi bi-shield-lock-fill"></i> Secure & Trusted Platform
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+            <p class="mb-2 mb-md-0">
+                 © 2026 PetHaven. All rights reserved.
+            </p>
+
+            <div class="d-flex gap-3">
+                <a href="#" class="footer-bottom-link">Privacy Policy</a>
+                <a href="#" class="footer-bottom-link">Terms</a>
+                <a href="#" class="footer-bottom-link">Refund Policy</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+  
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const targetId = link.getAttribute('href');
+      const targetEl = document.querySelector(targetId);
+
+      if (!targetEl) return;
+
+      e.preventDefault();
+      targetEl.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  });
+
+  
+  const fadeObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.2,
+      rootMargin: '0px 0px -60px 0px'
+    }
+  );
+
+  
+  document.querySelectorAll(
+    '.service-overview, .fade-section, .how-step, .why-card, .price-card'
+  ).forEach(el => fadeObserver.observe(el));
+
+
+  const bookingForm = document.getElementById('bookingForm');
+  const successMessage = document.getElementById('successMessage');
+
+  bookingForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    
+    successMessage.classList.remove('d-none');
+    bookingForm.reset();
+
+  
+    setTimeout(() => {
+      successMessage.classList.add('d-none');
+    }, 5000);
+  });
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const fadeSections = document.querySelectorAll(".fade-section");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  fadeSections.forEach(section => {
+    observer.observe(section);
+  });
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  const cta = document.querySelector(".final-cta");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        cta.classList.add("show");
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(cta);
+});
+
+
+
+
+</script>
+
+
+</body>
+</html>

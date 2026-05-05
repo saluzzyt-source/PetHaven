@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Email Verification | PetHaven</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f8fdf9;
+  padding-top:80px;
+}
+
+.verification-section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+
+.verify-card{
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.06);
+  padding:40px;
+}
+
+.verify-icon{
+  font-size:60px;
+  color:#198754;
+}
+
+.otp-input{
+  width:55px;
+  height:60px;
+  text-align:center;
+  font-size:22px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  transition:0.2s;
+}
+
+.otp-input:focus{
+  border-color:#198754;
+  box-shadow:0 0 0 0.2rem rgba(25,135,84,0.2);
+}
+
+.verify-btn{
+  border-radius:14px;
+  font-weight:600;
+  padding:12px;
+  transition:0.3s;
+}
+
+.verify-btn:hover{
+  transform:translateY(-2px);
+}
+
+.resend-link{
+  cursor:pointer;
+  color:#198754;
+  font-weight:500;
+}
+
+.resend-link.disabled{
+  color:#aaa;
+  pointer-events:none;
+}
+
+.error-text{
+  color:#dc3545;
+  font-size:14px;
+  display:none;
+}
+
+.success-message{
+  display:none;
+}
+
+@media(max-width:576px){
+  .otp-input{
+    width:45px;
+    height:55px;
+    font-size:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="verification-section">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-5">
+
+<div class="verify-card text-center">
+
+<!-- Hero -->
+<i class="bi bi-envelope-check-fill verify-icon mb-3"></i>
+<h3 class="fw-bold mb-2">Verify Your Email</h3>
+<p class="text-muted mb-4">
+We’ve sent a 6-digit verification code to<br>
+<strong>sa****@gmail.com</strong>
+</p>
+
+<!-- OTP Input -->
+<div class="d-flex justify-content-center gap-2 mb-3" id="otpContainer">
+  <input type="tel" maxlength="1" class="otp-input">
+  <input type="tel" maxlength="1" class="otp-input">
+  <input type="tel" maxlength="1" class="otp-input">
+  <input type="tel" maxlength="1" class="otp-input">
+  <input type="tel" maxlength="1" class="otp-input">
+  <input type="tel" maxlength="1" class="otp-input">
+</div>
+
+<div class="error-text" id="errorText">
+Invalid verification code. Please try again.
+</div>
+
+<!-- Verify Button -->
+<button class="btn btn-success w-100 verify-btn mt-3" id="verifyBtn">
+  <span class="btn-text">Verify Account</span>
+  <span class="spinner-border spinner-border-sm d-none" id="loadingSpinner"></span>
+</button>
+
+<!-- Resend -->
+<div class="mt-4">
+  Didn’t receive code?
+  <span class="resend-link disabled" id="resendLink">
+    Resend in <span id="timer">30</span>s
+  </span>
+</div>
+
+<!-- Change Email -->
+<div class="mt-3">
+  <a href="register.html" class="text-decoration-none">
+    Change email address
+  </a>
+</div>
+
+<!-- Success -->
+<div class="success-message mt-4" id="successMessage">
+  <div class="alert alert-success">
+    🎉 Account Verified Successfully! Redirecting...
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+
+// Auto focus next input
+const inputs = document.querySelectorAll(".otp-input");
+
+inputs.forEach((input, index)=>{
+  input.addEventListener("input", ()=>{
+    if(input.value.length === 1 && index < inputs.length -1){
+      inputs[index+1].focus();
+    }
+  });
+
+  input.addEventListener("keydown", (e)=>{
+    if(e.key === "Backspace" && input.value === "" && index > 0){
+      inputs[index-1].focus();
+    }
+  });
+});
+
+// Verify logic
+const verifyBtn = document.getElementById("verifyBtn");
+const spinner = document.getElementById("loadingSpinner");
+const errorText = document.getElementById("errorText");
+const successMessage = document.getElementById("successMessage");
+
+verifyBtn.addEventListener("click", ()=>{
+
+  let otp = "";
+  inputs.forEach(input => otp += input.value);
+
+  if(otp.length < 6){
+    errorText.style.display="block";
+    return;
+  }
+
+  errorText.style.display="none";
+  spinner.classList.remove("d-none");
+  verifyBtn.disabled = true;
+
+  setTimeout(()=>{
+    if(otp === "123456"){   // demo valid OTP
+      successMessage.style.display="block";
+      spinner.classList.add("d-none");
+
+      setTimeout(()=>{
+        window.location.href="index.html";
+      },2000);
+
+    }else{
+      spinner.classList.add("d-none");
+      verifyBtn.disabled = false;
+      errorText.style.display="block";
+    }
+  },1500);
+
+});
+
+// Resend Timer
+let time = 30;
+const timer = document.getElementById("timer");
+const resendLink = document.getElementById("resendLink");
+
+const countdown = setInterval(()=>{
+  time--;
+  timer.textContent = time;
+
+  if(time <= 0){
+    clearInterval(countdown);
+    resendLink.textContent = "Resend OTP";
+    resendLink.classList.remove("disabled");
+  }
+},1000);
+
+resendLink.addEventListener("click", ()=>{
+  alert("New OTP Sent!");
+  location.reload();
+});
+
+</script>
+
+</body>
+</html>
